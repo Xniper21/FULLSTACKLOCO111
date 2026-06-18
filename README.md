@@ -385,3 +385,5 @@ Para reportar bugs o sugerencias, crear un issue en el repositorio Git.
 ---
 
 **SmartLogix v1.0** - Plataforma de Gestión Logística Moderna 🚀
+#   F U L L S T A C K L O C O 1 1 1  
+ 
