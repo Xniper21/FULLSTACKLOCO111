@@ -1,7 +1,5 @@
-import axios from 'axios';
-import { productosAPI } from './api';
-
 jest.mock('axios');
+import axios from 'axios';
 
 describe('productosAPI', () => {
   it('listar llama a apiClient.get y devuelve datos', async () => {
@@ -15,6 +13,9 @@ describe('productosAPI', () => {
         },
       },
     });
+
+    // require the module after axios.create is mocked so its initialization uses the mock
+    const { productosAPI } = require('./api');
 
     const resp = await productosAPI.listar();
 
