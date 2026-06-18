@@ -33,7 +33,11 @@ jobs:
     - name: Install frontend deps
       working-directory: frontend
       run: |
-        npm ci
+        if [ -f package-lock.json ] || [ -f npm-shrinkwrap.json ] || [ -f yarn.lock ]; then
+          npm ci
+        else
+          npm install
+        fi
 
     - name: Run frontend tests (Jest)
       working-directory: frontend
