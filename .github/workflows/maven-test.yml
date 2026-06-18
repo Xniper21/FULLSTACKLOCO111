@@ -24,6 +24,15 @@ jobs:
     - name: Run backend tests (Maven)
       run: mvn -B test
 
+    - name: Generate backend reports
+      run: mvn surefire-report:report jacoco:report
+
+    - name: Upload backend reports
+      uses: actions/upload-artifact@v4
+      with:
+        name: backend-reports
+        path: target/site
+
     - name: Set up Node.js
       uses: actions/setup-node@v4
       with:
@@ -38,9 +47,15 @@ jobs:
           npm install
         fi
 
-    - name: Run frontend tests (Jest)
+    - name: Run frontend tests (Jest with coverage)
       working-directory: frontend
       env:
         CI: true
       run: |
-        npm test -- --silent --runInBand --coverage=false
+        npm test -- --coverage --runInBand --watchAll=false
+
+    - name: Upload frontend coverage
+      uses: actions/upload-artifact@v4
+      with:
+        name: frontend-coverage
+        path: frontend/coverage/lcov-report
