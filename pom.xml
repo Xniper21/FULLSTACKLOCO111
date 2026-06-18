@@ -2,7 +2,15 @@
 <project xmlns="http://apache.org" xmlns:xsi="http://w3.org"
 	xsi:schemaLocation="http://apache.org https://apache.org">
 	<modelVersion>4.0.0</modelVersion>
-	
+
+	<parent>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-parent</artifactId>
+		<!-- Ajustado a la versión estable compatible con Java 17 -->
+		<version>3.4.3</version>
+		<relativePath/> <!-- lookup parent from repository -->
+	</parent>
+
 	<groupId>com.example</groupId>
 	<artifactId>smartlogix</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
@@ -11,8 +19,6 @@
 
 	<properties>
 		<java.version>17</java.version>
-		<!-- Specify Spring Boot version explicitly to avoid parent POM resolution -->
-		<spring-boot.version>3.4.3</spring-boot.version>
 	</properties>
 
 	<dependencies>
@@ -20,31 +26,26 @@
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-web</artifactId>
-			<version>${spring-boot.version}</version>
 		</dependency>
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-data-jpa</artifactId>
-			<version>${spring-boot.version}</version>
 		</dependency>
 		<dependency>
 			<groupId>com.h2database</groupId>
 			<artifactId>h2</artifactId>
 			<scope>runtime</scope>
-			<version>2.2.230</version>
 		</dependency>
 		<dependency>
 			<groupId>org.projectlombok</groupId>
 			<artifactId>lombok</artifactId>
 			<optional>true</optional>
-			<version>1.18.28</version>
 		</dependency>
 		
 		<!-- Starter oficial unificado para Pruebas (sustituye a los módulos inexistentes) -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-test</artifactId>
-			<version>${spring-boot.version}</version>
 			<scope>test</scope>
 		</dependency>
 
@@ -57,5 +58,20 @@
 		</dependency>
 	</dependencies>
 
-	<!-- Removed spring-boot-maven-plugin to avoid plugin resolution during offline/container run -->
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-maven-plugin</artifactId>
+				<configuration>
+					<excludes>
+						<exclude>
+							<groupId>org.projectlombok</groupId>
+							<artifactId>lombok</artifactId>
+						</exclude>
+					</excludes>
+				</configuration>
+			</plugin>
+		</plugins>
+	</build>
 </project>
